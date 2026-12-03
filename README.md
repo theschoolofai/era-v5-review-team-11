@@ -18,11 +18,11 @@ This folder holds the part of the V5 training code that matches your lab work. N
 
 ## Files
 
-- `docker/README.md` (21 lines)
+- `docker/README.md` (22 lines)
 - `docker/requirements-pinned.txt` (50 lines)
-- `v5/ckpt/TEAM7_README.md` (139 lines)
+- `v5/ckpt/TEAM7_README.md` (143 lines)
 
-Tests that need only these files: 0 (none: the tests of these modules also import modules outside this folder)
+Tests that need only these files: 1 (`tests/release/test_release_docs.py`, from the Team 11 review). The tests of these modules also import modules outside this folder.
 
 Helper files that are not part of your review: they are in this folder only so that the test(s) above can run: `v5/__init__.py`.
 
@@ -44,8 +44,9 @@ Run on our side, inside this folder, CPU only (counts only): 0 test file(s): 0 p
 Paths that begin with a dollar sign inside the files (`$V5_LAB`, `$V5_BENCH`, `$V5_ROOT`, `$V5_PORTAL`, `$V5_SUPERTOK`, `$V5_EXPERIMENTS`, `$V5_NOTES`, `$HOME`) are PLACEHOLDERS for places on our own machines. Export the variable to your own location, or edit the line; code that reads an environment variable first (for example `V5_TOKENIZER`, `V5_CORPUS_V1`) needs no edit.
 Put this folder on the Python path and run a test from inside it:
 
-    cd team11-release
+    cd era-v5-review-team-11
     PYTHONPATH=. python -m pytest -q tests/gates/<test file>   # or: PYTHONPATH=. python tests/gates/<test file>
+    python tests/release/test_release_docs.py                  # the only test in this repository
 
 Most tests need torch (CPU is enough). GPU scripts under `tests/gpu/` need a CUDA GPU and triton 3.8. A test that imports a module outside this folder cannot run here; those are not included.
 If a file ran on our side but not on yours because of a placeholder path, tell us which line; do not guess a value.
